@@ -19,13 +19,15 @@ helm install gxy-cvmfs galaxy-cvmfs-csi-helm/galaxy-cvmfs-csi/
 
 ## Reference repositories
 
-The defaults configure `data.galaxyproject.org` and `idc.galaxyproject.org`,
-including their server URLs and public signing keys. The node plugin receives
-these files under `/etc/cvmfs/config.d`; both repositories are available through
-its CVMFS automounter. Consumers can mount each repository from the same CSI
+The defaults configure `data.galaxyproject.org`, `idc.galaxyproject.org` and
+`cloud.galaxyproject.org` (the Cloud toolset), including their server URLs and
+public signing keys. The node plugin receives these files under
+`/etc/cvmfs/config.d`; all three repositories are available through its CVMFS
+automounter. Consumers can mount each repository from the same CSI
 volume using its repository name as the subpath.
 
-Galaxy's chart configures application/job mounts and loads IDC's data-table XML.
+Galaxy's chart configures application/job mounts, loads IDC's data-table XML
+and, by default, serves its tools from the Cloud toolset.
 This chart configures the CVMFS client; it does not load Galaxy tables or
 provision CVMFS on remote compute workers.
 
