@@ -20,12 +20,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Require a label and version bump to package and release
-        uses: mheap/github-action-required-labels@v2
+        uses: mheap/github-action-required-labels@v5
         with:
           mode: exactly
           count: 1
           labels: "major,minor,patch"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
            persist-credentials: false
       - uses: cloudve/helm-ci@master
@@ -41,7 +41,7 @@ jobs:
     name: Package and push (manual)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
            ref: ${{ inputs.branch-name }}
            persist-credentials: false
